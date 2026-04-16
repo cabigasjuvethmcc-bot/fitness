@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Test</title>
+</head>
+<body>
+    <div id="root">Testing JavaScript file...</div>
+    <script>
+        // Test if the JS file loads
+        fetch('/assets/index-GwpxFgSI.js')
+            .then(response => {
+                console.log('JS file response:', response.status);
+                document.getElementById('root').innerHTML = 'JS file status: ' + response.status;
+            })
+            .catch(error => {
+                console.error('JS file error:', error);
+                document.getElementById('root').innerHTML = 'JS file error: ' + error.message;
+            });
+    </script>
+</body>
+</html>
